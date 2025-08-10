@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alright — Interactive Decision Simulators & Calculators</title>
+  <meta name="description" content="Alright builds high-impact, defensible decision tools for founders, freelancers, and ambitious professionals. Discover our unique calculators & micro-simulators.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --accent: #43e97b;
+      --accent2: #38f9d7;
+      --text: #f6f8fa;
+      --muted: #8b949e;
+      --shadow: 0 8px 32px rgba(67, 233, 123, 0.08);
+      --transition: 0.25s cubic-bezier(0.6,0,0.4,1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #0d1117 0%, #21252B 100%);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1rem 1rem;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      text-shadow: 0 2px 32px rgba(67, 233, 123, 0.08);
+      user-select: none;
+      animation: glow 2.5s infinite alternate ease-in-out;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 4px 24px #43e97b30; }
+      100% { text-shadow: 0 8px 48px #38f9d760; }
+    }
+    .subtitle {
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 2rem 0;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem 4rem 1rem;
+    }
+    .category {
+      margin-top: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent2);
+      letter-spacing: 0.01em;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75em;
+      text-shadow: 0 2px 8px #38f9d730;
+      margin-left: 0.2em;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.7rem;
+      margin-bottom: 2.5rem;
+    }
+    .tool-card {
+      background: var(--panel);
+      border-radius: 1.2em;
+      padding: 2rem 1.5rem 1.5rem 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.6,0,0.4,1), box-shadow var(--transition);
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .tool-card:hover, .tool-card:focus {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 14px 44px #38f9d755;
+      border: 1.5px solid var(--accent2);
+      z-index: 2;
+    }
+    .tool-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+      color: var(--accent);
+      letter-spacing: 0.001em;
+      text-shadow: 0 2px 8px #43e97b18;
+    }
+    .tool-desc {
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 0.8em;
+      min-height: 3em;
+    }
+    .tool-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em;
+      margin-top: 0.2em;
+    }
+    .kw {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      color: #0d1117;
+      font-size: 0.85em;
+      font-weight: 600;
+      padding: 0.18em 0.7em;
+      border-radius: 2em;
+      box-shadow: 0 1px 4px #38f9d720;
+      margin-top: 0.2em;
+      text-shadow: none;
+      user-select: none;
+    }
+    .cta-container {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      color: #0d1117;
+      font-size: 1.09em;
+      font-weight: 700;
+      padding: 0.95em 2.5em;
+      border: none;
+      border-radius: 2em;
+      cursor: pointer;
+      margin-top: 2.5em;
+      transition: background 0.24s, transform 0.18s;
+      box-shadow: 0 4px 16px #43e97b30;
+      letter-spacing: 0.03em;
+      outline: none;
+    }
+    .cta-btn:hover, .cta-btn:focus {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 8px 32px #38f9d755;
+    }
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      pointer-events: none;
+      background: transparent;
+      overflow: hidden;
+    }
+    /* Responsive tweaks */
+    @media (max-width: 800px) {
+      header { font-size: 2.1rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      main { padding: 0 0.3rem 3rem 0.3rem; }
+    }
+    @media (max-width: 480px) {
+      header { font-size: 1.3rem; padding: 2.2rem 0.2rem 1rem 0.2rem;}
+      .category { font-size: 1.07rem; }
+      .tool-card { padding: 1.2rem 0.7rem 1rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="animated-bg" id="bg-anim" width="1600" height="900"></canvas>
+  <header>Alright</header>
+  <div class="subtitle">
+    <strong>Interactive calculators & simulators for life’s big decisions.</strong><br>
+    <span style="color:var(--text)">Built for founders, freelancers, and the ambitious.<br>Data-rich, defensible, delightfully interactive.</span>
+  </div>
+  <div class="cta-container">
+    <button class="cta-btn" onclick="alert('Coming soon! Join the waitlist to get early access.')">
+      🚀 Join Waitlist
+    </button>
+  </div>
+  <main>
+    <div class="category">Finance & Investing</div>
+    <div class="tools-grid" id="finance"></div>
+    
+    <div class="category">Business & Entrepreneurship</div>
+    <div class="tools-grid" id="business"></div>
+    
+    <div class="category">Career & Skills</div>
+    <div class="tools-grid" id="career"></div>
+    
+    <div class="category">Health & Performance</div>
+    <div class="tools-grid" id="health"></div>
+    
+    <div class="category">Specialized Decision Tools</div>
+    <div class="tools-grid" id="special"></div>
+    
+    <div class="category">Extra High-Impact Micro Sims</div>
+    <div class="tools-grid" id="micro"></div>
+  </main>
+  <script>
+    // Tool DATA
+    const tools = [
+      // Finance & Investing
+      {
+        cat: "finance",
+        title: "Dynamic FIRE Risk & Speed Simulator",
+        desc: "Retire early, or not? Run Monte Carlo scenarios on your portfolio, career shocks, and see how you stack up on the FIRE leaderboard.",
+        kw: ["Retirement", "FIRE", "Investment", "Simulation", "Gamified"]
+      },
+      {
+        cat: "finance",
+        title: "Equity & Funding Round Scenario Designer",
+        desc: "Visual cap table evolution, AI deal fairness scoring, and term sheet explainer for founders raising capital.",
+        kw: ["Startup", "Equity", "Funding", "Cap Table", "AI Advisor"]
+      },
+      {
+        cat: "finance",
+        title: "AI-Powered Real Estate Stress Lab",
+        desc: "Short-term/multifamily/commercial yield models with live rates, Airbnb data, and local trends. Real stress-testing for real estate.",
+        kw: ["Real Estate", "Yield", "Airbnb", "Market Data", "Stress Test"]
+      },
+      {
+        cat: "finance",
+        title: "Smart Angel Portfolio Outcome Simulator",
+        desc: "Simulate your own angel portfolio using real exit data and sector-specific odds. See the real risk and upside.",
+        kw: ["Angel Investing", "Portfolio", "Simulation", "Startup Data"]
+      },
+      // Business & Entrepreneurship
+      {
+        cat: "business",
+        title: "Profit & Client Risk Analyzer for Freelancers",
+        desc: "Not just profit: score payment risk using client reviews and industry data. Get safer pricing and contract suggestions.",
+        kw: ["Freelance", "Profit", "Risk", "Contracts", "Pricing"]
+      },
+      {
+        cat: "business",
+        title: "Interactive SaaS Unit Economics Visualizer",
+        desc: "LTV, CAC, churn, retention sliders — plus AI “what-if” campaigns to improve your SaaS margins.",
+        kw: ["SaaS", "LTV", "Churn", "CAC", "Simulation"]
+      },
+      {
+        cat: "business",
+        title: "Behavioral Pricing Strategy Lab",
+        desc: "A/B test pricing models with psychological tactics and demand curve forecasting. See what really works.",
+        kw: ["Pricing", "A/B Test", "Psychology", "Behavioral Econ"]
+      },
+      // Career & Skills
+      {
+        cat: "career",
+        title: "Skill Investment ROI Forecaster",
+        desc: "Estimate salary boost from learning new skills, using real benchmarks + AI job market forecasts.",
+        kw: ["Skills", "ROI", "Salary", "Career", "Forecast"]
+      },
+      {
+        cat: "career",
+        title: "Negotiation Power Simulator",
+        desc: "Run negotiation scenarios, score leverage, and get AI counteroffer strategies for salary, equity, and more.",
+        kw: ["Negotiation", "Leverage", "Salary", "Offer", "AI"]
+      },
+      // Health & Performance
+      {
+        cat: "health",
+        title: "Executive Sleep & Performance ROI Tool",
+        desc: "See real dollar cost of sleep deprivation: cognitive loss, error risk, and burnout for high-performers.",
+        kw: ["Sleep", "Performance", "Burnout", "Executives", "ROI"]
+      },
+      {
+        cat: "health",
+        title: "Longevity Investment Portfolio Simulator",
+        desc: "Compare ROI of interventions: diet, exercise, supplements, medicine — all based on peer-reviewed data.",
+        kw: ["Longevity", "Health", "Investment", "ROI", "Evidence"]
+      },
+      // Specialized
+      {
+        cat: "special",
+        title: "AI Automation ROI Wizard",
+        desc: "Industry-specific automation forecasts: workflows, time savings, risk scoring, and payoff timelines.",
+        kw: ["AI", "Automation", "ROI", "Industry", "Workflows"]
+      },
+      {
+        cat: "special",
+        title: "Global Geo-Arbitrage & Lifestyle Simulator",
+        desc: "See best digital nomad moves — cost, tax, visa, climate, and lifestyle all factored in by AI.",
+        kw: ["Nomad", "Tax", "Geo", "Lifestyle", "AI"]
+      },
+      // Micro Sims
+      {
+        cat: "micro",
+        title: "Service Business Growth Bottleneck Simulator",
+        desc: "Model hiring, client churn, burnout, and scaling risks for agencies and consultancies.",
+        kw: ["Service", "Growth", "Scaling", "Bottleneck", "Churn"]
+      },
+      {
+        cat: "micro",
+        title: "Career Path Decision Simulator",
+        desc: "Simulate future income, network, and lifestyle for different career choices — data-backed.",
+        kw: ["Career", "Path", "Simulation", "Income", "Trajectory"]
+      },
+      {
+        cat: "micro",
+        title: "E-commerce Pricing & Conversion Game",
+        desc: "Tweak price, shipping, upsells — see how conversion, revenue, and profit evolve over time.",
+        kw: ["E-commerce", "Pricing", "Conversion", "Simulation"]
+      },
+      {
+        cat: "micro",
+        title: "Freelancer Pipeline Stability Simulator",
+        desc: "Model freelance income volatility based on leads, conversion, and contract terms.",
+        kw: ["Freelance", "Pipeline", "Stability", "Contracts"]
+      },
+      {
+        cat: "micro",
+        title: "Daily Energy & Focus Planner",
+        desc: "See your productivity curve based on routine, biometrics, and habit tweaks.",
+        kw: ["Energy", "Focus", "Routine", "Biometrics", "Productivity"]
+      },
+      {
+        cat: "micro",
+        title: "Metabolic Reality Weight Loss Simulator",
+        desc: "See how your metabolism adapts over time — not just calorie math, real body composition shifts.",
+        kw: ["Weight Loss", "Metabolism", "Body Comp", "Simulation"]
+      },
+      {
+        cat: "micro",
+        title: "AI Workflow Time-Saving Sandbox",
+        desc: "Drag-and-drop AI tools into your workflow to instantly see time, cost, and output gains.",
+        kw: ["AI", "Workflow", "Time Saving", "Productivity", "Sandbox"]
+      }
+    ];
+
+    // Render function
+    function renderTools() {
+      const cats = {
+        finance: document.getElementById('finance'),
+        business: document.getElementById('business'),
+        career: document.getElementById('career'),
+        health: document.getElementById('health'),
+        special: document.getElementById('special'),
+        micro: document.getElementById('micro')
+      };
+      for (const t of tools) {
+        const div = document.createElement('div');
+        div.className = 'tool-card';
+        div.tabIndex = 0;
+        div.setAttribute('aria-label', `${t.title}: ${t.desc}`);
+        div.innerHTML = `
+          <div class="tool-title">${t.title}</div>
+          <div class="tool-desc">${t.desc}</div>
+          <div class="tool-keywords">
+            ${t.kw.map(k => `<span class="kw">${k}</span>`).join('')}
+          </div>
+        `;
+        div.addEventListener('click', () => {
+          alert(`Coming soon: "${t.title}"`);
+        });
+        cats[t.cat].appendChild(div);
+      }
+    }
+    renderTools();
+
+    // Animated background: floating gradient orbs
+    const canvas = document.getElementById('bg-anim');
+    const ctx = canvas.getContext('2d');
+    let W = window.innerWidth, H = window.innerHeight;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * 1.1;
+      canvas.height = window.innerHeight * 1.2;
+      W = canvas.width; H = canvas.height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const orbs = Array.from({length: 18}, (_,i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 120 + Math.random()*110,
+      dx: (Math.random()-0.5)*0.17,
+      dy: (Math.random()-0.5)*0.14,
+      c1: i%3===0 ? '#43e97b' : (i%3===1 ? '#38f9d7' : '#a9ffce'),
+      c2: i%3===1 ? '#43e97b' : (i%3===2 ? '#38f9d7' : '#a9ffce'),
+      alpha: 0.13 + Math.random()*0.09
+    }));
+    function drawOrbs() {
+      ctx.clearRect(0,0,W,H);
+      for(const o of orbs){
+        const grad = ctx.createRadialGradient(o.x,o.y,o.r*0.25,o.x,o.y,o.r);
+        grad.addColorStop(0, o.c1 + Math.floor(o.alpha*255).toString(16));
+        grad.addColorStop(1, o.c2 + "00");
+        ctx.beginPath();
+        ctx.arc(o.x,o.y,o.r,0,2*Math.PI);
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = o.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        o.x += o.dx;
+        o.y += o.dy;
+        if(o.x < -o.r) o.x = W+o.r*Math.random();
+        if(o.x > W+o.r) o.x = -o.r*Math.random();
+        if(o.y < -o.r) o.y = H+o.r*Math.random();
+        if(o.y > H+o.r) o.y = -o.r*Math.random();
+      }
+      requestAnimationFrame(drawOrbs);
+    }
+    drawOrbs();
+  </script>
+</body>
+</html>
